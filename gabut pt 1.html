@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do You Love Me?</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    /* Love liquid animated background */
+    body {
+        background: linear-gradient(270deg, #ff5f96, #ff85a1, #ffb3c1, #ff85a1);
+        background-size: 800% 800%;
+        animation: liquid 15s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    @keyframes liquid {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+        font-size: 3rem;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn {
+        padding: 12px 28px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .yes {
+        background-color: #ff4f81;
+        color: white;
+    }
+    .no {
+        background-color: #888;
+        color: white;
+        position: absolute;
+    }
+
+    /* Smoke transition effect */
+    .smoke {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255,182,193,0.6) 0%, rgba(255,192,203,0.2) 70%, transparent 100%);
+        animation: smokeAnim 1s ease forwards;
+        pointer-events: none;
+    }
+    @keyframes smokeAnim {
+        0% { opacity: 0; transform: scale(0.5); }
+        50% { opacity: 1; transform: scale(1.5); }
+        100% { opacity: 0; transform: scale(3); }
+    }
+
+    /* Second page styles */
+    .love-bubble {
+        background: rgba(255, 182, 193, 0.9);
+        border-radius: 50%;
+        padding: 80px;
+        font-size: 2rem;
+        text-align: center;
+        box-shadow: 0 0 40px rgba(255, 182, 193, 0.8);
+        animation: pop 0.6s ease-out;
+    }
+    @keyframes pop {
+        0% { transform: scale(0.1); opacity: 0; }
+        70% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+<div id="page1">
+    <h1>Do you love me?</h1>
+    <button class="btn yes" onclick="yesClicked()">Yes</button>
+    <button class="btn no" id="noBtn" onclick="moveNo()">No</button>
+</div>
+
+<div id="page2" style="display:none;">
+    <div class="love-bubble">I love you too, sweetheart ❤️</div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    }
+
+    function yesClicked() {
+        const smoke = document.createElement("div");
+        smoke.classList.add("smoke");
+        document.body.appendChild(smoke);
+
+        setTimeout(() => {
+            document.getElementById("page1").style.display = "none";
+            document.getElementById("page2").style.display = "flex";
+            document.getElementById("page2").style.flexDirection = "column";
+            document.getElementById("page2").style.justifyContent = "center";
+            document.getElementById("page2").style.alignItems = "center";
+            smoke.remove();
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
